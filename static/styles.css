@@ -1,0 +1,156 @@
+/* Общие стили для всего сайта */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-image: url('https://img.freepik.com/free-photo/open-book-with-raised-leaves_1204-157.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    padding: 40px 20px;
+    color: #fff;
+    font-size: 16px;
+}
+
+/* Контейнер для центрации контента */
+.container {
+    background-color: rgba(255, 255, 255, 0.9); /* Белый полупрозрачный фон */
+    border-radius: 10px;
+    padding: 40px 60px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    max-width: 700px;
+    width: 100%;
+    text-align: center;
+    margin: 0 auto;
+
+}
+
+/* Основные заголовки */
+h1 {
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+/* Описание */
+.description {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    color: #555;
+}
+
+.description ul {
+    text-align: left;
+    margin-top: 10px;
+    font-size: 1rem;
+    color: #777;
+}
+
+.description li {
+    margin-bottom: 10px;
+}
+
+/* Секция загрузки файла */
+.upload-section {
+    margin-bottom: 30px;
+}
+
+#fileInput {
+    padding: 10px;
+    border-radius: 5px;
+    border: 2px solid #ddd;
+    margin-right: 10px;
+    background-color: #f9f9f9;
+    font-size: 1rem;
+}
+
+#uploadButton {
+    padding: 10px 20px;
+    background-color: #ff7f50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#uploadButton:hover {
+    background-color: #ff5a1f;
+}
+
+/* Вывод результатов */
+.output {
+    margin-top: 30px;
+    background-color: rgba(0, 0, 0, 0.4);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: left;
+}
+
+#detectedData {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+#detectedData li {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+#detectedData li strong {
+    color: #ff7f50;
+}
+
+/* Мобильная адаптация */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px 30px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .description {
+        font-size: 1rem;
+    }
+}
+
+/* Скрыть стандартное поле загрузки */
+input[type="file"] {
+    display: none;
+}
+
+/* Стили кастомной кнопки выбора файла */
+.custom-file-upload {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #f0f0f0;
+    color: #333;
+    border-radius: 5px;
+    border: 2px solid #ccc;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s;
+    margin-right: 10px;
+}
+
+.custom-file-upload:hover {
+    background-color: #e0e0e0;
+}
+
+
+#fileName {
+    margin-left: 10px;
+    font-style: italic;
+    color: #666;
+}
+

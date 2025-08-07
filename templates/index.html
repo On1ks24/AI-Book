@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Нейросеть для распознавания титульных страниц</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="content">
+            <h1>Нейросеть для распознавания данных о книге по титульной странице</h1>
+            <p class="description">
+                Эта нейросеть способна анализировать изображения титульных страниц книг и извлекать важные данные, такие как автор, название и год издания:
+            </p>
+
+            <!-- Секция загрузки файла -->
+            <div class="upload-section">
+                <label for="fileInput" class="custom-file-upload">
+                    <span id="fileLabel">Выберите изображение</span>
+                </label>
+                <input type="file" id="fileInput" name="file" accept="image/*" onchange="updateFileName()" />
+                <span id="fileName">Файл не выбран</span>
+                <button id="uploadButton" onclick="uploadFile()">Отправить</button>
+            </div>
+
+            <!-- Блок вывода данных (изначально скрыт) -->
+            <div id="output" class="output" style="display: none;">
+                <h2>Распознанные данные:</h2>
+                <ul id="detectedData"></ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Показывает имя выбранного файла
+        function updateFileName() {
+            const fileInput = document.getElementById('fileInput');
+            const fileNameSpan = document.getElementById('fileName');
+            const file = fileInput.files[0];
+            fileNameSpan.textContent = file ? file.name : 'Файл не выбран';
+        }
+
+        // Загружает файл и показывает результаты
+        function uploadFile() {
+            const fileInput = document.getElementById('fileInput');
+            const formData = new FormData();
+            const file = fileInput.files[0];
+
+            if (!file) {
+                alert("Пожалуйста, выберите файл.");
+                return;
+            }
+
+            formData.append('file', file);
+
+            fetch('/predict', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                const outputDiv = document.getElementById('output');
+                const detectedData = document.getElementById('detectedData');
+                detectedData.innerHTML = '';
+
+                if (data.error) {
+                    detectedData.innerHTML = `<li>${data.error}</li>`;
+                } else {
+                    for (const [key, value] of Object.entries(data)) {
+                        detectedData.innerHTML += `<li><strong>${key.charAt(0).toUpperCase() + key.slice(1)}:</strong> ${value}</li>`;
+                    }
+                }
+
+                outputDiv.style.display = 'block'; // Показываем блок с результатами
+            })
+            .catch(error => {
+                console.error('Ошибка:', error);
+            });
+        }
+    </script>
+</body>
+</html>

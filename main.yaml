@@ -1,0 +1,5 @@
+train: dataset1/images/train
+val: dataset1/images/val
+
+nc: 3  # количество классов
+names: ['title', 'author', 'year']
